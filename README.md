@@ -69,5 +69,5 @@ For ambiguity studies, 485 source statements exactly equal their references afte
 
 ## Verification and reuse
 
-Run `python build.py` to regenerate the manifest and folds, then `python audit.py` and `git diff -- protocol`. See the [Vietnamese manuscript audit](AUDIT_VI.md) for discrepancies.
+Run `python build.py` to regenerate the manifest and folds, then `python audit.py` and `git diff -- protocol`.
 
