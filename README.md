@@ -71,4 +71,3 @@ For ambiguity studies, 485 source statements exactly equal their references afte
 
 Run `python build.py` to regenerate the manifest and folds, then `python audit.py` and `git diff -- protocol`. See the [Vietnamese manuscript audit](AUDIT_VI.md) for discrepancies.
 
-No dataset license or per-source permissions were included in the audited revision. Confirm reuse and redistribution terms with the maintainers. For research attribution, cite MULTIRE-BENCH, the [repository](https://github.com/PhamThuongBlog/MULTIRE-BENCH), exact commit, access date and fold. Add the publication citation when bibliographic details are confirmed.
