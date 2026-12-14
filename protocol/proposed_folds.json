@@ -1,0 +1,114 @@
+[
+  {
+    "train": [
+      "healthcare/clinical_decision_support",
+      "healthcare/ehr_patient_portal",
+      "healthcare/icu_patient_monitoring",
+      "healthcare/medical_device_firmware",
+      "healthcare/telemedicine_platform",
+      "safety-critical_iot/autonomous_drone_flight_controller",
+      "safety-critical_iot/industrial_robot_safety_controller",
+      "safety-critical_iot/insulin_infusion_pump_controller",
+      "safety-critical_iot/railway_signaling_system",
+      "safety-critical_iot/smart_grid_load_balancer"
+    ],
+    "validation": [
+      "finance/algorithmic_trading_engine",
+      "finance/fraud_detection_engine",
+      "finance/loan_origination_system",
+      "finance/payment_gateway",
+      "finance/regulatory_compliance_platform_(sox)"
+    ],
+    "test": [
+      "enterprise/crm_migration_project",
+      "enterprise/document_management_system",
+      "enterprise/erp_customization",
+      "enterprise/hr_management_system",
+      "enterprise/supply_chain_platform"
+    ]
+  },
+  {
+    "train": [
+      "enterprise/crm_migration_project",
+      "enterprise/document_management_system",
+      "enterprise/erp_customization",
+      "enterprise/hr_management_system",
+      "enterprise/supply_chain_platform",
+      "safety-critical_iot/autonomous_drone_flight_controller",
+      "safety-critical_iot/industrial_robot_safety_controller",
+      "safety-critical_iot/insulin_infusion_pump_controller",
+      "safety-critical_iot/railway_signaling_system",
+      "safety-critical_iot/smart_grid_load_balancer"
+    ],
+    "validation": [
+      "healthcare/clinical_decision_support",
+      "healthcare/ehr_patient_portal",
+      "healthcare/icu_patient_monitoring",
+      "healthcare/medical_device_firmware",
+      "healthcare/telemedicine_platform"
+    ],
+    "test": [
+      "finance/algorithmic_trading_engine",
+      "finance/fraud_detection_engine",
+      "finance/loan_origination_system",
+      "finance/payment_gateway",
+      "finance/regulatory_compliance_platform_(sox)"
+    ]
+  },
+  {
+    "train": [
+      "enterprise/crm_migration_project",
+      "enterprise/document_management_system",
+      "enterprise/erp_customization",
+      "enterprise/hr_management_system",
+      "enterprise/supply_chain_platform",
+      "finance/algorithmic_trading_engine",
+      "finance/fraud_detection_engine",
+      "finance/loan_origination_system",
+      "finance/payment_gateway",
+      "finance/regulatory_compliance_platform_(sox)"
+    ],
+    "validation": [
+      "safety-critical_iot/autonomous_drone_flight_controller",
+      "safety-critical_iot/industrial_robot_safety_controller",
+      "safety-critical_iot/insulin_infusion_pump_controller",
+      "safety-critical_iot/railway_signaling_system",
+      "safety-critical_iot/smart_grid_load_balancer"
+    ],
+    "test": [
+      "healthcare/clinical_decision_support",
+      "healthcare/ehr_patient_portal",
+      "healthcare/icu_patient_monitoring",
+      "healthcare/medical_device_firmware",
+      "healthcare/telemedicine_platform"
+    ]
+  },
+  {
+    "train": [
+      "finance/algorithmic_trading_engine",
+      "finance/fraud_detection_engine",
+      "finance/loan_origination_system",
+      "finance/payment_gateway",
+      "finance/regulatory_compliance_platform_(sox)",
+      "healthcare/clinical_decision_support",
+      "healthcare/ehr_patient_portal",
+      "healthcare/icu_patient_monitoring",
+      "healthcare/medical_device_firmware",
+      "healthcare/telemedicine_platform"
+    ],
+    "validation": [
+      "enterprise/crm_migration_project",
+      "enterprise/document_management_system",
+      "enterprise/erp_customization",
+      "enterprise/hr_management_system",
+      "enterprise/supply_chain_platform"
+    ],
+    "test": [
+      "safety-critical_iot/autonomous_drone_flight_controller",
+      "safety-critical_iot/industrial_robot_safety_controller",
+      "safety-critical_iot/insulin_infusion_pump_controller",
+      "safety-critical_iot/railway_signaling_system",
+      "safety-critical_iot/smart_grid_load_balancer"
+    ]
+  }
+]

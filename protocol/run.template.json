@@ -1,0 +1,9 @@
+{
+  "run_id": null, "dataset_commit": null, "system_id": null,
+  "fold": null, "split": null, "method": null, "agent_topology": null,
+  "model_snapshot": null, "prompt_templates": [], "decoding": {},
+  "tools": [], "retries": null, "seed": null, "input_tokens": null,
+  "output_tokens": null, "latency_ms": null, "cost_usd": null,
+  "environment": {}, "code_commit": null, "predictions_path": null,
+  "scorer_version": null, "matching_rule": null, "metrics": {}, "errors": []
+}
