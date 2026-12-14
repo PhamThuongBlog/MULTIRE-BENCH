@@ -1,0 +1,971 @@
+{
+  "raw_text": "=== Smart Grid Load Balancer \u2014 Requirements Document ===\nDomain: Safety-Critical IoT\nDate: 2025-01-25\nVersion: 4.1\n\nThis document captures the initial requirements gathered from stakeholder interviews and existing documentation review.\n\nCompliance Note: Requirements marked [REG] are driven by regulatory obligations.\n\nREQ-001: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 1 simultaneous faults without loss of safety function.\n\nREQ-002: Real-time fault detection operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 20% margin.\n\nREQ-003: All safety-critical functions shall be implemented with TMR (Triple Modular Redundancy) and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-004: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-005: The vital interlocking controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-15. All memory shall implement SEC-DED error correction.\n\nREQ-006: The safety logic solver shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.\n\nREQ-007: Real-time control loop operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 20% margin.\n\nREQ-008: All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-009: The infusion pump shall transition to a safe state within 50ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per ISO 26262.\n\nREQ-010: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-011: Real-time sensor read operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 50% margin.\n\nREQ-012: Real-time sensor read operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-013: Real-time actuator command operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-014: The flight controller shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 62304.\n\nREQ-015: Real-time control loop operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-016: The infusion pump shall transition to a safe state within 50ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per ISO 26262.\n\nREQ-017: Real-time actuator command operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 50% margin.\n\nREQ-018: Real-time sensor read operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-019: The infusion pump shall transition to a safe state within 100ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per ISO 26262.\n\nREQ-020: The safety logic solver shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.\n\nREQ-021: The infusion pump shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per DO-178C.\n\nREQ-022: The flight control unit shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-12. All memory shall implement DECTED error correction.\n\nREQ-023: The safety interlock shall transition to a safe state within 500ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 61508.\n\nREQ-024: Real-time fault detection operations shall complete within 20ms worst-case execution time, verified by static timing analysis with 20% margin.\n\nREQ-025: Real-time fault detection operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 50% margin.\n\nREQ-026: Real-time control loop operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-027: All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 3 simultaneous faults without loss of safety function.\n\nREQ-028: All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 3 simultaneous faults without loss of safety function.\n\nREQ-029: All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 1 simultaneous faults without loss of safety function.\n\nREQ-030: Real-time sensor read operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-031: The vital interlocking controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-12. All memory shall implement triple-voting error correction.\n\nREQ-032: The signal interlocking shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per ISO 26262.\n\nREQ-033: Real-time actuator command operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 50% margin.\n\nREQ-034: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 1 simultaneous faults without loss of safety function.\n\nREQ-035: Real-time control loop operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.\n\nREQ-036: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-037: The flight control unit shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-12. All memory shall implement SEC-DED error correction.\n\nREQ-038: The vital interlocking controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-15. All memory shall implement DECTED error correction.\n\nREQ-039: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-040: Real-time actuator command operations shall complete within 20ms worst-case execution time, verified by static timing analysis with 20% margin.\n\nREQ-041: The flight controller shall transition to a safe state within 500ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 62304.\n\nREQ-042: The safety logic solver shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.\n\nREQ-043: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 3 simultaneous faults without loss of safety function.\n\nREQ-044: The motor controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.\n\nREQ-045: Real-time sensor read operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 20% margin.\n\nREQ-046: All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-047: All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-048: The infusion pump shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per IEC 62304.\n\nREQ-049: Real-time control loop operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 50% margin.\n\nREQ-050: All safety-critical functions shall be implemented with TMR (Triple Modular Redundancy) and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.\n\nREQ-051: The flight controller shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 61508.",
+  "domain": "safety_critical",
+  "system_name": "Smart Grid Load Balancer",
+  "ambiguity_score": 0.36,
+  "stakeholder_count": 8,
+  "regulatory": true,
+  "nfr_density": 0.15588709446088586,
+  "oracle_requirements": [
+    {
+      "id": "REQ-001",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 1 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Operator",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Safety function response time within specified SIL deadline",
+        "Criterion 4: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "Real-time fault detection operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 20% margin.",
+      "stakeholders": [
+        "Regulatory Body (FDA/EASA)",
+        "Certification Authority",
+        "Patient/End User",
+        "Maintenance Technician"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "All safety-critical functions shall be implemented with TMR (Triple Modular Redundancy) and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Maintenance Technician",
+        "Hardware Engineer",
+        "Safety Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Fault injection test covers all single-point failure modes",
+        "Criterion 5: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Software Engineer",
+        "Hardware Engineer",
+        "Maintenance Technician",
+        "Operator"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: SEU tolerance verified through radiation testing",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Worst-case execution time verified by static analysis",
+        "Criterion 5: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "The vital interlocking controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-15. All memory shall implement SEC-DED error correction.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Regulatory Body (FDA/EASA)",
+        "Patient/End User",
+        "Software Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "The safety logic solver shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.",
+      "stakeholders": [
+        "Patient/End User",
+        "Software Engineer",
+        "Maintenance Technician"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "Real-time control loop operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 20% margin.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Hardware Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Software Engineer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "The infusion pump shall transition to a safe state within 50ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per ISO 26262.",
+      "stakeholders": [
+        "Maintenance Technician",
+        "Patient/End User",
+        "Hardware Engineer"
+      ],
+      "priority": "low",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Maintenance Technician"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "Real-time sensor read operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 50% margin.",
+      "stakeholders": [
+        "Patient/End User",
+        "Maintenance Technician",
+        "Certification Authority",
+        "Operator"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "Real-time sensor read operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Software Engineer",
+        "Maintenance Technician",
+        "Safety Engineer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-004"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: SEU tolerance verified through radiation testing",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Worst-case execution time verified by static analysis",
+        "Criterion 5: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "description": "Real-time actuator command operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Operator",
+        "Safety Engineer",
+        "Maintenance Technician"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-012"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "description": "The flight controller shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 62304.",
+      "stakeholders": [
+        "Maintenance Technician",
+        "Hardware Engineer",
+        "Patient/End User",
+        "Operator"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "Real-time control loop operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Certification Authority",
+        "Regulatory Body (FDA/EASA)",
+        "Operator"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: SEU tolerance verified through radiation testing",
+        "Criterion 3: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "The infusion pump shall transition to a safe state within 50ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per ISO 26262.",
+      "stakeholders": [
+        "Maintenance Technician",
+        "Regulatory Body (FDA/EASA)",
+        "Operator"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Worst-case execution time verified by static analysis",
+        "Criterion 4: Fault injection test covers all single-point failure modes",
+        "Criterion 5: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "Real-time actuator command operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 50% margin.",
+      "stakeholders": [
+        "Operator",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "Real-time sensor read operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Software Engineer",
+        "Operator",
+        "Safety Engineer",
+        "Certification Authority"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: SEU tolerance verified through radiation testing",
+        "Criterion 4: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "The infusion pump shall transition to a safe state within 100ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per ISO 26262.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Certification Authority",
+        "Operator"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Fault injection test covers all single-point failure modes",
+        "Criterion 4: Safety function response time within specified SIL deadline"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "The safety logic solver shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.",
+      "stakeholders": [
+        "Operator",
+        "Safety Engineer",
+        "Patient/End User",
+        "Software Engineer"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-008"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Safety function response time within specified SIL deadline"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "The infusion pump shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per DO-178C.",
+      "stakeholders": [
+        "Patient/End User",
+        "Maintenance Technician",
+        "Certification Authority"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "The flight control unit shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-12. All memory shall implement DECTED error correction.",
+      "stakeholders": [
+        "Operator",
+        "Certification Authority",
+        "Software Engineer",
+        "Safety Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Fault injection test covers all single-point failure modes",
+        "Criterion 4: Watchdog timer verified to trigger within timeout period",
+        "Criterion 5: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "The safety interlock shall transition to a safe state within 500ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 61508.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Maintenance Technician",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Fault injection test covers all single-point failure modes",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "Real-time fault detection operations shall complete within 20ms worst-case execution time, verified by static timing analysis with 20% margin.",
+      "stakeholders": [
+        "Regulatory Body (FDA/EASA)",
+        "Software Engineer",
+        "Safety Engineer",
+        "Hardware Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Worst-case execution time verified by static analysis",
+        "Criterion 4: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "Real-time fault detection operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 50% margin.",
+      "stakeholders": [
+        "Certification Authority",
+        "Patient/End User",
+        "Operator",
+        "Safety Engineer"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Fault injection test covers all single-point failure modes",
+        "Criterion 2: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "description": "Real-time control loop operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Patient/End User",
+        "Operator",
+        "Maintenance Technician"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Safety function response time within specified SIL deadline",
+        "Criterion 4: Watchdog timer verified to trigger within timeout period",
+        "Criterion 5: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 3 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Software Engineer",
+        "Maintenance Technician",
+        "Operator",
+        "Safety Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-017"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Safety function response time within specified SIL deadline",
+        "Criterion 5: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 3 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Software Engineer",
+        "Hardware Engineer",
+        "Maintenance Technician"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Fault injection test covers all single-point failure modes",
+        "Criterion 4: Safety function response time within specified SIL deadline"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "description": "All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 1 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Maintenance Technician",
+        "Patient/End User",
+        "Hardware Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "Real-time sensor read operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Patient/End User",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Worst-case execution time verified by static analysis",
+        "Criterion 4: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "The vital interlocking controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-12. All memory shall implement triple-voting error correction.",
+      "stakeholders": [
+        "Certification Authority",
+        "Maintenance Technician"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: SEU tolerance verified through radiation testing",
+        "Criterion 3: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "The signal interlocking shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per ISO 26262.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Patient/End User",
+        "Regulatory Body (FDA/EASA)",
+        "Certification Authority"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "description": "Real-time actuator command operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 50% margin.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Certification Authority",
+        "Hardware Engineer"
+      ],
+      "priority": "low",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Fault injection test covers all single-point failure modes",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: SEU tolerance verified through radiation testing",
+        "Criterion 5: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 1 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Maintenance Technician",
+        "Hardware Engineer",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Safety function response time within specified SIL deadline"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "description": "Real-time control loop operations shall complete within 1ms worst-case execution time, verified by static timing analysis with 30% margin.",
+      "stakeholders": [
+        "Patient/End User",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: SEU tolerance verified through radiation testing",
+        "Criterion 3: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Software Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-019"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Fault injection test covers all single-point failure modes",
+        "Criterion 3: Fault injection test covers all single-point failure modes",
+        "Criterion 4: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "description": "The flight control unit shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-12. All memory shall implement SEC-DED error correction.",
+      "stakeholders": [
+        "Regulatory Body (FDA/EASA)",
+        "Operator",
+        "Patient/End User",
+        "Software Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: SEU tolerance verified through radiation testing",
+        "Criterion 4: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "description": "The vital interlocking controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-15. All memory shall implement DECTED error correction.",
+      "stakeholders": [
+        "Software Engineer",
+        "Hardware Engineer",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "low",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: SEU tolerance verified through radiation testing",
+        "Criterion 4: Worst-case execution time verified by static analysis",
+        "Criterion 5: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Software Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Fault injection test covers all single-point failure modes",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "description": "Real-time actuator command operations shall complete within 20ms worst-case execution time, verified by static timing analysis with 20% margin.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Maintenance Technician",
+        "Software Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "description": "The flight controller shall transition to a safe state within 500ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 62304.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Operator",
+        "Hardware Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-036"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Safety function response time within specified SIL deadline",
+        "Criterion 4: Worst-case execution time verified by static analysis",
+        "Criterion 5: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "description": "The safety logic solver shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Regulatory Body (FDA/EASA)",
+        "Patient/End User"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-031"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 3 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Operator",
+        "Software Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-041"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Fault injection test covers all single-point failure modes"
+      ]
+    },
+    {
+      "id": "REQ-044",
+      "description": "The motor controller shall maintain functional integrity under single-event upset (SEU) conditions with bit error rate up to 1e-18. All memory shall implement triple-voting error correction.",
+      "stakeholders": [
+        "Safety Engineer",
+        "Patient/End User"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Fault injection test covers all single-point failure modes",
+        "Criterion 2: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-045",
+      "description": "Real-time sensor read operations shall complete within 5ms worst-case execution time, verified by static timing analysis with 20% margin.",
+      "stakeholders": [
+        "Operator",
+        "Regulatory Body (FDA/EASA)",
+        "Certification Authority"
+      ],
+      "priority": "low",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-029"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Safety function response time within specified SIL deadline",
+        "Criterion 4: SEU tolerance verified through radiation testing",
+        "Criterion 5: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "description": "All safety-critical functions shall be implemented with dual-lockstep processors and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Regulatory Body (FDA/EASA)",
+        "Maintenance Technician",
+        "Hardware Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: SEU tolerance verified through radiation testing",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period",
+        "Criterion 4: Safety function response time within specified SIL deadline"
+      ]
+    },
+    {
+      "id": "REQ-047",
+      "description": "All safety-critical functions shall be implemented with N-version programming and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Operator",
+        "Safety Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-020"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Worst-case execution time verified by static analysis",
+        "Criterion 2: Safety function response time within specified SIL deadline",
+        "Criterion 3: Safety function response time within specified SIL deadline",
+        "Criterion 4: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-048",
+      "description": "The infusion pump shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 4 per IEC 62304.",
+      "stakeholders": [
+        "Certification Authority",
+        "Hardware Engineer",
+        "Safety Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Fault injection test covers all single-point failure modes",
+        "Criterion 2: Fault injection test covers all single-point failure modes",
+        "Criterion 3: Worst-case execution time verified by static analysis"
+      ]
+    },
+    {
+      "id": "REQ-049",
+      "description": "Real-time control loop operations shall complete within 10ms worst-case execution time, verified by static timing analysis with 50% margin.",
+      "stakeholders": [
+        "Regulatory Body (FDA/EASA)",
+        "Software Engineer",
+        "Patient/End User"
+      ],
+      "priority": "low",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Watchdog timer verified to trigger within timeout period",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Worst-case execution time verified by static analysis",
+        "Criterion 4: Fault injection test covers all single-point failure modes",
+        "Criterion 5: SEU tolerance verified through radiation testing"
+      ]
+    },
+    {
+      "id": "REQ-050",
+      "description": "All safety-critical functions shall be implemented with TMR (Triple Modular Redundancy) and verified through formal methods. The system shall tolerate 2 simultaneous faults without loss of safety function.",
+      "stakeholders": [
+        "Operator",
+        "Regulatory Body (FDA/EASA)",
+        "Maintenance Technician",
+        "Software Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: SEU tolerance verified through radiation testing",
+        "Criterion 2: Watchdog timer verified to trigger within timeout period"
+      ]
+    },
+    {
+      "id": "REQ-051",
+      "description": "The flight controller shall transition to a safe state within 10ms of detecting any anomaly condition classified as Safety Integrity Level (SIL) 3 per IEC 61508.",
+      "stakeholders": [
+        "Hardware Engineer",
+        "Regulatory Body (FDA/EASA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Safety function response time within specified SIL deadline",
+        "Criterion 2: Worst-case execution time verified by static analysis",
+        "Criterion 3: Watchdog timer verified to trigger within timeout period"
+      ]
+    }
+  ],
+  "traceability_links": {
+    "All safety-critical functions shall be implemented with dual-lockstep processors": "paragraph_49",
+    "Real-time fault detection operations shall complete within 5ms worst-case execut": "paragraph_5",
+    "All safety-critical functions shall be implemented with TMR (Triple Modular Redu": "paragraph_53",
+    "The vital interlocking controller shall maintain functional integrity under sing": "paragraph_41",
+    "The safety logic solver shall maintain functional integrity under single-event u": "paragraph_45",
+    "Real-time control loop operations shall complete within 10ms worst-case executio": "paragraph_52",
+    "All safety-critical functions shall be implemented with N-version programming an": "paragraph_50",
+    "The infusion pump shall transition to a safe state within 50ms of detecting any ": "paragraph_19",
+    "Real-time sensor read operations shall complete within 5ms worst-case execution ": "paragraph_48",
+    "Real-time sensor read operations shall complete within 10ms worst-case execution": "paragraph_15",
+    "Real-time actuator command operations shall complete within 5ms worst-case execu": "paragraph_36",
+    "The flight controller shall transition to a safe state within 10ms of detecting ": "paragraph_54",
+    "Real-time control loop operations shall complete within 1ms worst-case execution": "paragraph_38",
+    "Real-time actuator command operations shall complete within 10ms worst-case exec": "paragraph_20",
+    "Real-time sensor read operations shall complete within 1ms worst-case execution ": "paragraph_33",
+    "The infusion pump shall transition to a safe state within 100ms of detecting any": "paragraph_22",
+    "The infusion pump shall transition to a safe state within 10ms of detecting any ": "paragraph_51",
+    "The flight control unit shall maintain functional integrity under single-event u": "paragraph_40",
+    "The safety interlock shall transition to a safe state within 500ms of detecting ": "paragraph_26",
+    "Real-time fault detection operations shall complete within 20ms worst-case execu": "paragraph_27",
+    "Real-time fault detection operations shall complete within 10ms worst-case execu": "paragraph_28",
+    "The signal interlocking shall transition to a safe state within 10ms of detectin": "paragraph_35",
+    "Real-time actuator command operations shall complete within 20ms worst-case exec": "paragraph_43",
+    "The flight controller shall transition to a safe state within 500ms of detecting": "paragraph_44",
+    "The motor controller shall maintain functional integrity under single-event upse": "paragraph_47"
+  },
+  "ambiguity_annotations": [],
+  "metadata": {
+    "domain_name": "Safety-Critical IoT",
+    "num_raw_requirements": 51,
+    "generated_seed": 42
+  }
+}

@@ -1,0 +1,1091 @@
+{
+  "raw_text": "=== Loan Origination System \u2014 Requirements Document ===\nDomain: Finance\nDate: 2025-12-27\nVersion: 5.7\n\nThis document captures the initial requirements gathered from stakeholder interviews and existing documentation review.\n\nCompliance Note: Requirements marked [REG] are driven by regulatory obligations.\n\nREQ-001: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.05% of end-of-day reconciliation values. as appropriate\n\nREQ-002: The KYC engine shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.01% and screening latency under 100ms. as appropriate\n\nREQ-003: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.01% of end-of-day reconciliation values. should be fast and reliable\n\nREQ-004: All derivative transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per SEC Rule 17a-4 requirements. or equivalent\n\nREQ-005: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.1% of end-of-day reconciliation values. or equivalent\n\nREQ-006: The trading engine shall execute market orders with end-to-end latency not exceeding 50 microseconds at the 99.99th percentile under sustained load of 100,000 orders per second.\n\nREQ-007: The trading engine shall execute market orders with end-to-end latency not exceeding 1000 microseconds at the 99.9th percentile under sustained load of 100,000 orders per second. should be fast and reliable\n\nREQ-008: The trading engine shall execute market orders with end-to-end latency not exceeding 500 microseconds at the 99.99th percentile under sustained load of 1,000,000 orders per second.\n\nREQ-009: The trading engine shall execute market orders with end-to-end latency not exceeding 500 microseconds at the 99.99th percentile under sustained load of 1,000,000 orders per second.\n\nREQ-010: The KYC engine shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.01% and screening latency under 200ms. or equivalent\n\nREQ-011: Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.\n\nREQ-012: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.01% of end-of-day reconciliation values. as appropriate\n\nREQ-013: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.1% of end-of-day reconciliation values. as appropriate\n\nREQ-014: The trading engine shall execute market orders with end-to-end latency not exceeding 50 microseconds at the 99th percentile under sustained load of 500,000 orders per second.\n\nREQ-015: All equity transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 7 years per SEC Rule 17a-4 requirements.\n\nREQ-016: The trading engine shall execute market orders with end-to-end latency not exceeding 100 microseconds at the 99.99th percentile under sustained load of 100,000 orders per second. where applicable\n\nREQ-017: The KYC engine shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.1% and screening latency under 50ms. where applicable\n\nREQ-018: The KYC engine shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.01% and screening latency under 50ms. if feasible\n\nREQ-019: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.1% of end-of-day reconciliation values. should be fast and reliable\n\nREQ-020: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.01% of end-of-day reconciliation values. as appropriate\n\nREQ-021: The sanctions screening shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.05% and screening latency under 50ms.\n\nREQ-022: The sanctions screening shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.1% and screening latency under 200ms. if feasible\n\nREQ-023: All derivative transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per MiFID II requirements.\n\nREQ-024: The sanctions screening shall implement real-time AML/KYC screening against UN Security Council with false positive rate below 0.05% and screening latency under 100ms.\n\nREQ-025: Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.\n\nREQ-026: The trading engine shall execute market orders with end-to-end latency not exceeding 1000 microseconds at the 99th percentile under sustained load of 500,000 orders per second.\n\nREQ-027: All equity transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per MiFID II requirements.\n\nREQ-028: Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.\n\nREQ-029: Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.1% of end-of-day reconciliation values. as appropriate\n\nREQ-030: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.\n\nREQ-031: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.\n\nREQ-032: All equity transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per MiFID II requirements.\n\nREQ-033: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.05% of end-of-day reconciliation values. where applicable\n\nREQ-034: All FX transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per Dodd-Frank requirements.\n\nREQ-035: The trading engine shall execute market orders with end-to-end latency not exceeding 100 microseconds at the 99th percentile under sustained load of 1,000,000 orders per second. or equivalent\n\nREQ-036: Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.\n\nREQ-037: All fixed income transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per SEC Rule 17a-4 requirements. or equivalent\n\nREQ-038: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.\n\nREQ-039: The KYC engine shall implement real-time AML/KYC screening against UN Security Council with false positive rate below 0.05% and screening latency under 50ms. should be fast and reliable\n\nREQ-040: The trading engine shall execute market orders with end-to-end latency not exceeding 1000 microseconds at the 99.99th percentile under sustained load of 100,000 orders per second.\n\nREQ-041: Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.\n\nREQ-042: The transaction monitoring shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.05% and screening latency under 200ms. if feasible\n\nREQ-043: All fixed income transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per SEC Rule 17a-4 requirements.\n\nREQ-044: Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.01% of end-of-day reconciliation values. as appropriate\n\nREQ-045: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.\n\nREQ-046: The sanctions screening shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.01% and screening latency under 200ms.\n\nREQ-047: Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.1% of end-of-day reconciliation values. or equivalent\n\nREQ-048: The trading engine shall execute market orders with end-to-end latency not exceeding 50 microseconds at the 99.9th percentile under sustained load of 1,000,000 orders per second.\n\nREQ-049: The sanctions screening shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.01% and screening latency under 50ms. as appropriate\n\nREQ-050: All FX transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per SEC Rule 17a-4 requirements. should be fast and reliable",
+  "domain": "finance",
+  "system_name": "Loan Origination System",
+  "ambiguity_score": 0.62,
+  "stakeholder_count": 8,
+  "regulatory": true,
+  "nfr_density": 0.16205898970218455,
+  "oracle_requirements": [
+    {
+      "id": "REQ-001",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Compliance Officer",
+        "Risk Manager",
+        "Portfolio Manager"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "The KYC engine shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.01% and screening latency under 100ms.",
+      "stakeholders": [
+        "Auditor",
+        "Portfolio Manager"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Customer",
+        "Portfolio Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "All derivative transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per SEC Rule 17a-4 requirements.",
+      "stakeholders": [
+        "Settlement Agent",
+        "Compliance Officer",
+        "Exchange Operator"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Compliance Officer",
+        "Risk Manager",
+        "Auditor"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 50 microseconds at the 99.99th percentile under sustained load of 100,000 orders per second.",
+      "stakeholders": [
+        "Trader",
+        "Settlement Agent",
+        "Exchange Operator",
+        "Auditor"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Zero transaction loss during simulated failover",
+        "Criterion 5: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 1000 microseconds at the 99.9th percentile under sustained load of 100,000 orders per second.",
+      "stakeholders": [
+        "Auditor",
+        "Risk Manager",
+        "Portfolio Manager",
+        "Compliance Officer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 500 microseconds at the 99.99th percentile under sustained load of 1,000,000 orders per second.",
+      "stakeholders": [
+        "Risk Manager",
+        "Customer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 500 microseconds at the 99.99th percentile under sustained load of 1,000,000 orders per second.",
+      "stakeholders": [
+        "Customer",
+        "Trader",
+        "Exchange Operator"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "The KYC engine shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.01% and screening latency under 200ms.",
+      "stakeholders": [
+        "Auditor",
+        "Risk Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 2: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Risk Manager",
+        "Settlement Agent"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 3: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 4: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 5: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Settlement Agent",
+        "Auditor",
+        "Trader"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-010"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Risk Manager",
+        "Customer",
+        "Portfolio Manager",
+        "Settlement Agent"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Audit log entries immutable after 24 hours",
+        "Criterion 3: Zero transaction loss during simulated failover",
+        "Criterion 4: Zero transaction loss during simulated failover",
+        "Criterion 5: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 50 microseconds at the 99th percentile under sustained load of 500,000 orders per second.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Compliance Officer",
+        "Settlement Agent",
+        "Trader"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: AML screening completes within 100ms"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "All equity transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 7 years per SEC Rule 17a-4 requirements.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Customer",
+        "Compliance Officer",
+        "Auditor"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 100 microseconds at the 99.99th percentile under sustained load of 100,000 orders per second.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Trader"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Audit log entries immutable after 24 hours",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "The KYC engine shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.1% and screening latency under 50ms.",
+      "stakeholders": [
+        "Risk Manager",
+        "Trader",
+        "Exchange Operator"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Audit log entries immutable after 24 hours",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "The KYC engine shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.01% and screening latency under 50ms.",
+      "stakeholders": [
+        "Auditor",
+        "Trader",
+        "Customer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 3: AML screening completes within 100ms",
+        "Criterion 4: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Customer",
+        "Portfolio Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 3: Zero transaction loss during simulated failover",
+        "Criterion 4: Zero transaction loss during simulated failover",
+        "Criterion 5: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Risk Manager",
+        "Customer",
+        "Trader"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Audit log entries immutable after 24 hours",
+        "Criterion 3: AML screening completes within 100ms",
+        "Criterion 4: Audit log entries immutable after 24 hours",
+        "Criterion 5: AML screening completes within 100ms"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "The sanctions screening shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.05% and screening latency under 50ms.",
+      "stakeholders": [
+        "Risk Manager",
+        "Settlement Agent",
+        "Compliance Officer",
+        "Portfolio Manager"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: AML screening completes within 100ms"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "The sanctions screening shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.1% and screening latency under 200ms.",
+      "stakeholders": [
+        "Settlement Agent",
+        "Auditor",
+        "Customer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "All derivative transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per MiFID II requirements.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Settlement Agent",
+        "Customer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 3: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "The sanctions screening shall implement real-time AML/KYC screening against UN Security Council with false positive rate below 0.05% and screening latency under 100ms.",
+      "stakeholders": [
+        "Compliance Officer",
+        "Risk Manager"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 5: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Trader"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Zero transaction loss during simulated failover",
+        "Criterion 4: AML screening completes within 100ms",
+        "Criterion 5: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 1000 microseconds at the 99th percentile under sustained load of 500,000 orders per second.",
+      "stakeholders": [
+        "Risk Manager",
+        "Auditor",
+        "Portfolio Manager",
+        "Exchange Operator"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 3: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 4: AML screening completes within 100ms",
+        "Criterion 5: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "All equity transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per MiFID II requirements.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Auditor",
+        "Customer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 5: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Auditor",
+        "Settlement Agent"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "description": "Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Auditor",
+        "Compliance Officer",
+        "Settlement Agent"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: AML screening completes within 100ms"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Trader",
+        "Customer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-024"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 3: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 4: AML screening completes within 100ms",
+        "Criterion 5: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Risk Manager",
+        "Auditor",
+        "Exchange Operator",
+        "Compliance Officer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-013"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "All equity transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per MiFID II requirements.",
+      "stakeholders": [
+        "Compliance Officer",
+        "Exchange Operator",
+        "Risk Manager",
+        "Trader"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 4: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.05% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Customer",
+        "Exchange Operator"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-014"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 5: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "description": "All FX transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per Dodd-Frank requirements.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Settlement Agent",
+        "Portfolio Manager",
+        "Auditor"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 3: Zero transaction loss during simulated failover",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 5: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 100 microseconds at the 99th percentile under sustained load of 1,000,000 orders per second.",
+      "stakeholders": [
+        "Settlement Agent",
+        "Risk Manager"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: AML screening completes within 100ms",
+        "Criterion 4: AML screening completes within 100ms",
+        "Criterion 5: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "description": "Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Settlement Agent",
+        "Customer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "description": "All fixed income transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 5 years per SEC Rule 17a-4 requirements.",
+      "stakeholders": [
+        "Auditor",
+        "Risk Manager",
+        "Portfolio Manager",
+        "Settlement Agent"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 5: AML screening completes within 100ms"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Risk Manager",
+        "Settlement Agent",
+        "Compliance Officer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Audit log entries immutable after 24 hours",
+        "Criterion 3: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "description": "The KYC engine shall implement real-time AML/KYC screening against UN Security Council with false positive rate below 0.05% and screening latency under 50ms.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Auditor",
+        "Settlement Agent"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 1000 microseconds at the 99.99th percentile under sustained load of 100,000 orders per second.",
+      "stakeholders": [
+        "Trader",
+        "Exchange Operator",
+        "Auditor",
+        "Settlement Agent"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: AML screening completes within 100ms",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "description": "Position and risk exposure calculations shall be updated at end-of-day intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Auditor",
+        "Portfolio Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 3: Audit log entries immutable after 24 hours",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "description": "The transaction monitoring shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.05% and screening latency under 200ms.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Trader"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Zero transaction loss during simulated failover",
+        "Criterion 4: AML screening completes within 100ms"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "description": "All fixed income transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per SEC Rule 17a-4 requirements.",
+      "stakeholders": [
+        "Customer",
+        "Settlement Agent"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-044",
+      "description": "Position and risk exposure calculations shall be updated at intraday intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Risk Manager",
+        "Portfolio Manager"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Audit log entries immutable after 24 hours",
+        "Criterion 2: Audit log entries immutable after 24 hours",
+        "Criterion 3: AML screening completes within 100ms",
+        "Criterion 4: Daily reconciliation matches within 0.01% tolerance"
+      ]
+    },
+    {
+      "id": "REQ-045",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.01% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Risk Manager",
+        "Trader",
+        "Auditor"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Latency verified at 99.9th percentile over 1-hour stress test",
+        "Criterion 2: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 3: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "description": "The sanctions screening shall implement real-time AML/KYC screening against OFAC SDN with false positive rate below 0.01% and screening latency under 200ms.",
+      "stakeholders": [
+        "Exchange Operator",
+        "Portfolio Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Audit log entries immutable after 24 hours"
+      ]
+    },
+    {
+      "id": "REQ-047",
+      "description": "Position and risk exposure calculations shall be updated at real-time intervals with PnL accuracy within 0.1% of end-of-day reconciliation values.",
+      "stakeholders": [
+        "Portfolio Manager",
+        "Risk Manager",
+        "Auditor"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Zero transaction loss during simulated failover",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    },
+    {
+      "id": "REQ-048",
+      "description": "The trading engine shall execute market orders with end-to-end latency not exceeding 50 microseconds at the 99.9th percentile under sustained load of 1,000,000 orders per second.",
+      "stakeholders": [
+        "Risk Manager",
+        "Exchange Operator",
+        "Portfolio Manager",
+        "Customer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-045"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Zero transaction loss during simulated failover",
+        "Criterion 2: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 3: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 4: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-049",
+      "description": "The sanctions screening shall implement real-time AML/KYC screening against EU Consolidated with false positive rate below 0.01% and screening latency under 50ms.",
+      "stakeholders": [
+        "Auditor",
+        "Exchange Operator",
+        "Trader",
+        "Customer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: AML screening completes within 100ms",
+        "Criterion 2: Latency verified at 99.9th percentile over 1-hour stress test"
+      ]
+    },
+    {
+      "id": "REQ-050",
+      "description": "All FX transactions shall be processed with ACID guarantees and recorded on an immutable audit ledger retained for 10 years per SEC Rule 17a-4 requirements.",
+      "stakeholders": [
+        "Compliance Officer",
+        "Settlement Agent",
+        "Portfolio Manager"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Daily reconciliation matches within 0.01% tolerance",
+        "Criterion 2: AML screening completes within 100ms",
+        "Criterion 3: Zero transaction loss during simulated failover"
+      ]
+    }
+  ],
+  "traceability_links": {
+    "Position and risk exposure calculations shall be updated at end-of-day intervals": "paragraph_44",
+    "The KYC engine shall implement real-time AML/KYC screening against EU Consolidat": "paragraph_20",
+    "Position and risk exposure calculations shall be updated at real-time intervals ": "paragraph_50",
+    "All derivative transactions shall be processed with ACID guarantees and recorded": "paragraph_26",
+    "The trading engine shall execute market orders with end-to-end latency not excee": "paragraph_51",
+    "Position and risk exposure calculations shall be updated at intraday intervals w": "paragraph_47",
+    "All equity transactions shall be processed with ACID guarantees and recorded on ": "paragraph_35",
+    "The KYC engine shall implement real-time AML/KYC screening against OFAC SDN with": "paragraph_21",
+    "The sanctions screening shall implement real-time AML/KYC screening against OFAC": "paragraph_49",
+    "The sanctions screening shall implement real-time AML/KYC screening against UN S": "paragraph_27",
+    "All FX transactions shall be processed with ACID guarantees and recorded on an i": "paragraph_53",
+    "All fixed income transactions shall be processed with ACID guarantees and record": "paragraph_46",
+    "The KYC engine shall implement real-time AML/KYC screening against UN Security C": "paragraph_42",
+    "The transaction monitoring shall implement real-time AML/KYC screening against O": "paragraph_45",
+    "The sanctions screening shall implement real-time AML/KYC screening against EU C": "paragraph_52"
+  },
+  "ambiguity_annotations": [
+    {
+      "requirement_id": "REQ-001",
+      "ambiguity_score": 0.5708896367555707,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "ambiguity_score": 0.32593905926704203,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "ambiguity_score": 0.6257754548833303,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "ambiguity_score": 0.43665146975915037,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "ambiguity_score": 0.4365065695566247,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-007",
+      "ambiguity_score": 0.6126182790964041,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "ambiguity_score": 0.7788878413827731,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-012",
+      "ambiguity_score": 0.579629025802773,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-013",
+      "ambiguity_score": 0.3061442911445167,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-016",
+      "ambiguity_score": 0.7130421615759955,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-017",
+      "ambiguity_score": 0.310746014029076,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-018",
+      "ambiguity_score": 0.45897580459545984,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-019",
+      "ambiguity_score": 0.5321336387805585,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-020",
+      "ambiguity_score": 0.44752400832066425,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-022",
+      "ambiguity_score": 0.4409226351317348,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-029",
+      "ambiguity_score": 0.33659774601037284,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-033",
+      "ambiguity_score": 0.5293879658732421,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-035",
+      "ambiguity_score": 0.44830736518655634,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-037",
+      "ambiguity_score": 0.4557314849054769,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-039",
+      "ambiguity_score": 0.6651843209763817,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-042",
+      "ambiguity_score": 0.30321015338236645,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-044",
+      "ambiguity_score": 0.6326611391546035,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-047",
+      "ambiguity_score": 0.6984103802110623,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-049",
+      "ambiguity_score": 0.3445697133997002,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-050",
+      "ambiguity_score": 0.726181012617807,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    }
+  ],
+  "metadata": {
+    "domain_name": "Finance",
+    "num_raw_requirements": 50,
+    "generated_seed": 42
+  }
+}

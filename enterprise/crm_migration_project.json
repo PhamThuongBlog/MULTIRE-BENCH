@@ -1,0 +1,1151 @@
+{
+  "raw_text": "=== CRM Migration Project \u2014 Requirements Document ===\nDomain: Enterprise\nDate: 2025-08-10\nVersion: 2.0\n\nThe following requirements were elicited through a series of workshops with key stakeholders and subject matter experts.\n\nREQ-001: All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.\n\nREQ-002: The platform shall support 20,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 5 minutes. or equivalent\n\nREQ-003: The platform shall support 50,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 30 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-004: All business process workflows shall be configurable through a declarative interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility. where applicable\n\nREQ-005: The ERP module shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 100M+ records with migration downtime not exceeding 8 hours. (Note: specific thresholds to be determined during detailed design)\n\nREQ-006: The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 60 seconds and conflict resolution via last-writer-wins. (Note: specific thresholds to be determined during detailed design)\n\nREQ-007: The platform shall support 20,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 30 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-008: The platform shall support 5,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 15 minutes. if feasible\n\nREQ-009: The HR system shall integrate with existing enterprise ERP applications via standardized ETL pipeline interfaces, supporting 100M+ records with migration downtime not exceeding 24 hours. (Note: specific thresholds to be determined during detailed design)\n\nREQ-010: The platform shall support 20,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 30 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-011: All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.\n\nREQ-012: The CRM platform shall integrate with existing enterprise CRM applications via standardized message queue interfaces, supporting 10M+ records with migration downtime not exceeding 24 hours. (Note: specific thresholds to be determined during detailed design)\n\nREQ-013: The order management shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via CRDT-based merge. if feasible (Note: specific thresholds to be determined during detailed design)\n\nREQ-014: All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility. if feasible (Note: specific thresholds to be determined during detailed design)\n\nREQ-015: The HR system shall integrate with existing enterprise ERP applications via standardized message queue interfaces, supporting 10M+ records with migration downtime not exceeding 4 hours. should be fast and reliable\n\nREQ-016: The CRM platform shall integrate with existing enterprise ERP applications via standardized message queue interfaces, supporting 1M+ records with migration downtime not exceeding 2 hours. where applicable\n\nREQ-017: All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility. should be fast and reliable\n\nREQ-018: The financial shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via CRDT-based merge. or equivalent (Note: specific thresholds to be determined during detailed design)\n\nREQ-019: All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.\n\nREQ-020: The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via manual resolution. (Note: specific thresholds to be determined during detailed design)\n\nREQ-021: The CRM platform shall integrate with existing enterprise SCM applications via standardized ETL pipeline interfaces, supporting 10M+ records with migration downtime not exceeding 2 hours. (Note: specific thresholds to be determined during detailed design)\n\nREQ-022: The platform shall support 5,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 5 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-023: All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.\n\nREQ-024: The platform shall support 50,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 30 minutes.\n\nREQ-025: The HR system shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 10M+ records with migration downtime not exceeding 24 hours.\n\nREQ-026: The HR shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via manual resolution.\n\nREQ-027: The ERP module shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 10M+ records with migration downtime not exceeding 2 hours.\n\nREQ-028: All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility. as appropriate (Note: specific thresholds to be determined during detailed design)\n\nREQ-029: The HR system shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 100M+ records with migration downtime not exceeding 2 hours. if feasible\n\nREQ-030: All business process workflows shall be configurable through a declarative interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.\n\nREQ-031: The platform shall support 50,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 60 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-032: The platform shall support 5,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 60 minutes. or equivalent (Note: specific thresholds to be determined during detailed design)\n\nREQ-033: The platform shall support 5,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 5 minutes.\n\nREQ-034: The platform shall support 1,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 5 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-035: The platform shall support 5,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 15 minutes. if feasible\n\nREQ-036: The HR shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via manual resolution.\n\nREQ-037: The financial shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via last-writer-wins. (Note: specific thresholds to be determined during detailed design)\n\nREQ-038: All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility. if feasible\n\nREQ-039: All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility. should be fast and reliable\n\nREQ-040: The platform shall support 5,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 60 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-041: The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via manual resolution. if feasible\n\nREQ-042: The platform shall support 5,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 5 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-043: The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via CRDT-based merge. as appropriate\n\nREQ-044: The supply chain application shall integrate with existing enterprise HCM applications via standardized message queue interfaces, supporting 100M+ records with migration downtime not exceeding 4 hours.\n\nREQ-045: All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.\n\nREQ-046: The platform shall support 5,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 30 minutes. where applicable\n\nREQ-047: The platform shall support 50,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 5 minutes. where applicable (Note: specific thresholds to be determined during detailed design)\n\nREQ-048: The platform shall support 1,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 15 minutes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-049: The HR system shall integrate with existing enterprise CRM applications via standardized SOAP interfaces, supporting 1M+ records with migration downtime not exceeding 4 hours.\n\nREQ-050: The order management shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via last-writer-wins. as appropriate\n\nREQ-051: The platform shall support 20,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 30 minutes. if feasible",
+  "domain": "enterprise",
+  "system_name": "CRM Migration Project",
+  "ambiguity_score": 0.76,
+  "stakeholder_count": 8,
+  "regulatory": false,
+  "nfr_density": 0.10919105772972068,
+  "oracle_requirements": [
+    {
+      "id": "REQ-001",
+      "description": "All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Vendor Partner",
+        "Enterprise Architect"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: API response under 200ms at p95 under 1000 concurrent users"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "The platform shall support 20,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 5 minutes.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Business Process Owner",
+        "Finance Controller",
+        "Data Privacy Officer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: API response under 200ms at p95 under 1000 concurrent users"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "The platform shall support 50,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 30 minutes.",
+      "stakeholders": [
+        "IT Operations Manager",
+        "Finance Controller"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "All business process workflows shall be configurable through a declarative interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Finance Controller",
+        "Data Privacy Officer",
+        "Change Management Lead"
+      ],
+      "priority": "low",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "The ERP module shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 100M+ records with migration downtime not exceeding 8 hours.",
+      "stakeholders": [
+        "Change Management Lead",
+        "End User Department Lead",
+        "Vendor Partner"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 60 seconds and conflict resolution via last-writer-wins.",
+      "stakeholders": [
+        "Finance Controller",
+        "Data Privacy Officer",
+        "IT Operations Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: Cross-site consistency lag under 60 seconds",
+        "Criterion 5: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "The platform shall support 20,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 30 minutes.",
+      "stakeholders": [
+        "End User Department Lead",
+        "Vendor Partner",
+        "Enterprise Architect"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: Cross-site consistency lag under 60 seconds",
+        "Criterion 4: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 5: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 15 minutes.",
+      "stakeholders": [
+        "Data Privacy Officer",
+        "Enterprise Architect",
+        "End User Department Lead"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: Data migration completes with 99.9% record accuracy",
+        "Criterion 4: RBAC permission propagation within 5 minutes",
+        "Criterion 5: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "The HR system shall integrate with existing enterprise ERP applications via standardized ETL pipeline interfaces, supporting 100M+ records with migration downtime not exceeding 24 hours.",
+      "stakeholders": [
+        "Vendor Partner",
+        "Business Process Owner"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 3: RBAC permission propagation within 5 minutes",
+        "Criterion 4: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 5: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "The platform shall support 20,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 30 minutes.",
+      "stakeholders": [
+        "Business Process Owner",
+        "Finance Controller"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Finance Controller",
+        "Business Process Owner",
+        "Change Management Lead"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-008"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "The CRM platform shall integrate with existing enterprise CRM applications via standardized message queue interfaces, supporting 10M+ records with migration downtime not exceeding 24 hours.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Business Process Owner",
+        "Vendor Partner",
+        "IT Operations Manager"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "description": "The order management shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via CRDT-based merge.",
+      "stakeholders": [
+        "Finance Controller",
+        "Business Process Owner",
+        "Data Privacy Officer",
+        "Vendor Partner"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "description": "All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "End User Department Lead",
+        "Change Management Lead",
+        "Business Process Owner",
+        "Finance Controller"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "The HR system shall integrate with existing enterprise ERP applications via standardized message queue interfaces, supporting 10M+ records with migration downtime not exceeding 4 hours.",
+      "stakeholders": [
+        "Business Process Owner",
+        "Vendor Partner",
+        "Data Privacy Officer",
+        "Enterprise Architect"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "The CRM platform shall integrate with existing enterprise ERP applications via standardized message queue interfaces, supporting 1M+ records with migration downtime not exceeding 2 hours.",
+      "stakeholders": [
+        "Business Process Owner",
+        "End User Department Lead"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Vendor Partner",
+        "End User Department Lead"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: Data migration completes with 99.9% record accuracy",
+        "Criterion 5: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "The financial shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via CRDT-based merge.",
+      "stakeholders": [
+        "IT Operations Manager",
+        "End User Department Lead",
+        "Vendor Partner",
+        "Enterprise Architect"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Vendor Partner",
+        "IT Operations Manager"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: RBAC permission propagation within 5 minutes",
+        "Criterion 4: RBAC permission propagation within 5 minutes",
+        "Criterion 5: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via manual resolution.",
+      "stakeholders": [
+        "Data Privacy Officer",
+        "Business Process Owner"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: RBAC permission propagation within 5 minutes",
+        "Criterion 4: RBAC permission propagation within 5 minutes",
+        "Criterion 5: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "The CRM platform shall integrate with existing enterprise SCM applications via standardized ETL pipeline interfaces, supporting 10M+ records with migration downtime not exceeding 2 hours.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Vendor Partner"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Data migration completes with 99.9% record accuracy",
+        "Criterion 4: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 5 minutes.",
+      "stakeholders": [
+        "Finance Controller",
+        "Business Process Owner"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Business Process Owner",
+        "Vendor Partner",
+        "IT Operations Manager"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "The platform shall support 50,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 30 minutes.",
+      "stakeholders": [
+        "Data Privacy Officer",
+        "Business Process Owner"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-016"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "The HR system shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 10M+ records with migration downtime not exceeding 24 hours.",
+      "stakeholders": [
+        "Data Privacy Officer",
+        "Vendor Partner",
+        "End User Department Lead",
+        "Business Process Owner"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Data migration completes with 99.9% record accuracy",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "description": "The HR shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via manual resolution.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Business Process Owner",
+        "Finance Controller"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-019"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "The ERP module shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 10M+ records with migration downtime not exceeding 2 hours.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "End User Department Lead"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-011"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 3: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "IT Operations Manager",
+        "Enterprise Architect",
+        "Data Privacy Officer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "description": "The HR system shall integrate with existing enterprise CRM applications via standardized ETL pipeline interfaces, supporting 100M+ records with migration downtime not exceeding 2 hours.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Finance Controller",
+        "Data Privacy Officer"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-011"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: Data migration completes with 99.9% record accuracy",
+        "Criterion 4: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 5: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "All business process workflows shall be configurable through a declarative interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Data Privacy Officer",
+        "Finance Controller"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "The platform shall support 50,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 60 minutes.",
+      "stakeholders": [
+        "Business Process Owner",
+        "IT Operations Manager",
+        "Change Management Lead"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: Cross-site consistency lag under 60 seconds",
+        "Criterion 4: Data migration completes with 99.9% record accuracy",
+        "Criterion 5: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 60 minutes.",
+      "stakeholders": [
+        "Vendor Partner",
+        "Finance Controller"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-028"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 5 minutes.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Finance Controller"
+      ],
+      "priority": "low",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-019"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "description": "The platform shall support 1,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 5 minutes.",
+      "stakeholders": [
+        "Finance Controller",
+        "Vendor Partner"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: Data migration completes with 99.9% record accuracy",
+        "Criterion 4: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 15 minutes.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Change Management Lead",
+        "Vendor Partner"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-013"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: Data migration completes with 99.9% record accuracy",
+        "Criterion 4: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 5: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "description": "The HR shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via manual resolution.",
+      "stakeholders": [
+        "Business Process Owner",
+        "IT Operations Manager",
+        "End User Department Lead"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "description": "The financial shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via last-writer-wins.",
+      "stakeholders": [
+        "Vendor Partner",
+        "Change Management Lead"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: RBAC permission propagation within 5 minutes",
+        "Criterion 4: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 5: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "description": "All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "IT Operations Manager",
+        "Vendor Partner"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 4: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "description": "All business process workflows shall be configurable through a visual drag-and-drop interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "Finance Controller",
+        "Change Management Lead"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 50 distinct organizational roles, with permission changes effective within 60 minutes.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Enterprise Architect"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-034"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: RBAC permission propagation within 5 minutes",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 4: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "description": "The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via manual resolution.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Data Privacy Officer",
+        "Finance Controller",
+        "Change Management Lead"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 5 minutes.",
+      "stakeholders": [
+        "Data Privacy Officer",
+        "IT Operations Manager"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: Data migration completes with 99.9% record accuracy",
+        "Criterion 4: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "description": "The inventory shall maintain data consistency across distributed deployment sites with eventual consistency latency under 30 seconds and conflict resolution via CRDT-based merge.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Business Process Owner"
+      ],
+      "priority": "low",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    },
+    {
+      "id": "REQ-044",
+      "description": "The supply chain application shall integrate with existing enterprise HCM applications via standardized message queue interfaces, supporting 100M+ records with migration downtime not exceeding 4 hours.",
+      "stakeholders": [
+        "Business Process Owner",
+        "Change Management Lead"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-045",
+      "description": "All business process workflows shall be configurable through a low-code interface without requiring code changes. Custom workflow modifications shall be isolated from the core platform to preserve upgrade compatibility.",
+      "stakeholders": [
+        "IT Operations Manager",
+        "Data Privacy Officer",
+        "End User Department Lead",
+        "Vendor Partner"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: RBAC permission propagation within 5 minutes",
+        "Criterion 3: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 4: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 5: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "description": "The platform shall support 5,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 30 minutes.",
+      "stakeholders": [
+        "Finance Controller",
+        "Change Management Lead",
+        "Enterprise Architect"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-036"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users"
+      ]
+    },
+    {
+      "id": "REQ-047",
+      "description": "The platform shall support 50,000 concurrent users with role-based access control spanning at least 20 distinct organizational roles, with permission changes effective within 5 minutes.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Business Process Owner",
+        "IT Operations Manager",
+        "Vendor Partner"
+      ],
+      "priority": "low",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-016"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: RBAC permission propagation within 5 minutes"
+      ]
+    },
+    {
+      "id": "REQ-048",
+      "description": "The platform shall support 1,000 concurrent users with role-based access control spanning at least 200 distinct organizational roles, with permission changes effective within 15 minutes.",
+      "stakeholders": [
+        "Change Management Lead",
+        "Data Privacy Officer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 2: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 3: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-049",
+      "description": "The HR system shall integrate with existing enterprise CRM applications via standardized SOAP interfaces, supporting 1M+ records with migration downtime not exceeding 4 hours.",
+      "stakeholders": [
+        "IT Operations Manager",
+        "Business Process Owner"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Workflow configuration tested by business analyst without developer assistance",
+        "Criterion 2: Data migration completes with 99.9% record accuracy",
+        "Criterion 3: API response under 200ms at p95 under 1000 concurrent users",
+        "Criterion 4: Data migration completes with 99.9% record accuracy"
+      ]
+    },
+    {
+      "id": "REQ-050",
+      "description": "The order management shall maintain data consistency across distributed deployment sites with eventual consistency latency under 5 seconds and conflict resolution via last-writer-wins.",
+      "stakeholders": [
+        "Vendor Partner",
+        "Data Privacy Officer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: Cross-site consistency lag under 60 seconds",
+        "Criterion 3: Cross-site consistency lag under 60 seconds"
+      ]
+    },
+    {
+      "id": "REQ-051",
+      "description": "The platform shall support 20,000 concurrent users with role-based access control spanning at least 100 distinct organizational roles, with permission changes effective within 30 minutes.",
+      "stakeholders": [
+        "Enterprise Architect",
+        "Change Management Lead"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-045"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Cross-site consistency lag under 60 seconds",
+        "Criterion 2: Workflow configuration tested by business analyst without developer assistance"
+      ]
+    }
+  ],
+  "traceability_links": {
+    "All business process workflows shall be configurable through a low-code interfac": "paragraph_47",
+    "The platform shall support 20,000 concurrent users with role-based access contro": "paragraph_53",
+    "The platform shall support 50,000 concurrent users with role-based access contro": "paragraph_49",
+    "All business process workflows shall be configurable through a declarative inter": "paragraph_32",
+    "The ERP module shall integrate with existing enterprise CRM applications via sta": "paragraph_29",
+    "The inventory shall maintain data consistency across distributed deployment site": "paragraph_45",
+    "The platform shall support 5,000 concurrent users with role-based access control": "paragraph_48",
+    "The HR system shall integrate with existing enterprise ERP applications via stan": "paragraph_17",
+    "The CRM platform shall integrate with existing enterprise CRM applications via s": "paragraph_14",
+    "The order management shall maintain data consistency across distributed deployme": "paragraph_52",
+    "All business process workflows shall be configurable through a visual drag-and-d": "paragraph_41",
+    "The CRM platform shall integrate with existing enterprise ERP applications via s": "paragraph_18",
+    "The financial shall maintain data consistency across distributed deployment site": "paragraph_39",
+    "The CRM platform shall integrate with existing enterprise SCM applications via s": "paragraph_23",
+    "The HR system shall integrate with existing enterprise CRM applications via stan": "paragraph_51",
+    "The HR shall maintain data consistency across distributed deployment sites with ": "paragraph_38",
+    "The platform shall support 1,000 concurrent users with role-based access control": "paragraph_50",
+    "The supply chain application shall integrate with existing enterprise HCM applic": "paragraph_46"
+  },
+  "ambiguity_annotations": [
+    {
+      "requirement_id": "REQ-002",
+      "ambiguity_score": 0.31676843046733066,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-003",
+      "ambiguity_score": 0.5198778816768836,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-004",
+      "ambiguity_score": 0.4939287690558751,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "ambiguity_score": 0.8358279903475018,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-006",
+      "ambiguity_score": 0.6386947162198549,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-007",
+      "ambiguity_score": 0.9634099189408527,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-008",
+      "ambiguity_score": 0.39153891685334313,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-009",
+      "ambiguity_score": 0.7837268204260364,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-010",
+      "ambiguity_score": 0.8301484754926239,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-012",
+      "ambiguity_score": 0.9440592057424617,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-013",
+      "ambiguity_score": 0.6154477386900934,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-014",
+      "ambiguity_score": 0.9268234729226477,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-015",
+      "ambiguity_score": 0.33338944998314834,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-016",
+      "ambiguity_score": 0.6831748152983839,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-017",
+      "ambiguity_score": 0.6994190264119078,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-018",
+      "ambiguity_score": 0.7177687688733341,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-020",
+      "ambiguity_score": 0.512341754546414,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-021",
+      "ambiguity_score": 0.8810543824545846,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-022",
+      "ambiguity_score": 0.7341533076581881,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-028",
+      "ambiguity_score": 0.593841547798893,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-029",
+      "ambiguity_score": 0.49477953458786933,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-031",
+      "ambiguity_score": 0.9983950583479314,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-032",
+      "ambiguity_score": 0.5238818785497451,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-034",
+      "ambiguity_score": 0.7256457967219123,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-035",
+      "ambiguity_score": 0.7267531126338176,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-037",
+      "ambiguity_score": 0.6501025582284616,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-038",
+      "ambiguity_score": 0.6839993899084074,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-039",
+      "ambiguity_score": 0.30200472439389187,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-040",
+      "ambiguity_score": 0.7737818853479315,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-041",
+      "ambiguity_score": 0.6456499804861509,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-042",
+      "ambiguity_score": 0.8239816717266942,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-043",
+      "ambiguity_score": 0.6741621578438118,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-046",
+      "ambiguity_score": 0.4623575279332825,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-047",
+      "ambiguity_score": 0.6282282695609995,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-048",
+      "ambiguity_score": 0.7878373983415587,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-050",
+      "ambiguity_score": 0.517309229929958,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-051",
+      "ambiguity_score": 0.48776306425242894,
+      "vague_terms": []
+    }
+  ],
+  "metadata": {
+    "domain_name": "Enterprise",
+    "num_raw_requirements": 51,
+    "generated_seed": 42
+  }
+}

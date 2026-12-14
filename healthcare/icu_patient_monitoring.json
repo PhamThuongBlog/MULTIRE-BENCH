@@ -1,0 +1,922 @@
+{
+  "raw_text": "=== ICU Patient Monitoring \u2014 Requirements Document ===\nDomain: Healthcare\nDate: 2025-03-14\nVersion: 4.7\n\nRequirements below are based on analysis of the current system and discussions with the project steering committee.\n\nRegulatory Context: This system must comply with applicable Healthcare regulations.\n\nREQ-001: The patient portal shall maintain availability of 99.9% during peak clinical hours (business hours) with automatic failover within 120 seconds of primary system failure.\n\nREQ-002: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 90 days. as appropriate\n\nREQ-003: Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 30 seconds of trigger condition detection, with escalation if unacknowledged. (Note: specific thresholds to be determined during detailed design)\n\nREQ-004: The order entry system shall maintain availability of 99.999% during peak clinical hours (08:00-20:00) with automatic failover within 120 seconds of primary system failure.\n\nREQ-005: All protected health information (PHI) shall be encrypted using AES-256-GCM at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days. should be fast and reliable\n\nREQ-006: The system shall provide secure, role-based access to patient laboratory data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.\n\nREQ-007: The system shall provide secure, role-based access to patient imaging data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.\n\nREQ-008: The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes. as appropriate\n\nREQ-009: The order entry system shall maintain availability of 99.9% during peak clinical hours (24x7) with automatic failover within 30 seconds of primary system failure. should be fast and reliable\n\nREQ-010: Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 60 seconds of trigger condition detection, with escalation if unacknowledged.\n\nREQ-011: The patient portal shall maintain availability of 99.9% during peak clinical hours (business hours) with automatic failover within 120 seconds of primary system failure. as appropriate (Note: specific thresholds to be determined during detailed design)\n\nREQ-012: The order entry system shall maintain availability of 99.999% during peak clinical hours (24x7) with automatic failover within 60 seconds of primary system failure.\n\nREQ-013: Clinical decision support alerts for sepsis risk shall be delivered to the responsible clinician within 60 seconds of trigger condition detection, with escalation if unacknowledged.\n\nREQ-014: The system shall provide secure, role-based access to patient demographic data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard. or equivalent\n\nREQ-015: Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 120 seconds of trigger condition detection, with escalation if unacknowledged. or equivalent\n\nREQ-016: Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 30 seconds of trigger condition detection, with escalation if unacknowledged.\n\nREQ-017: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days. should be fast and reliable\n\nREQ-018: The system shall provide secure, role-based access to patient medication data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.\n\nREQ-019: The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes. if feasible (Note: specific thresholds to be determined during detailed design)\n\nREQ-020: Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 60 seconds of trigger condition detection, with escalation if unacknowledged. (Note: specific thresholds to be determined during detailed design)\n\nREQ-021: The platform shall integrate with existing EHR systems via HL7 FHIR R4 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.\n\nREQ-022: Clinical decision support alerts for sepsis risk shall be delivered to the responsible clinician within 30 seconds of trigger condition detection, with escalation if unacknowledged. (Note: specific thresholds to be determined during detailed design)\n\nREQ-023: The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.\n\nREQ-024: The medication administration record shall maintain availability of 99.99% during peak clinical hours (24x7) with automatic failover within 30 seconds of primary system failure.\n\nREQ-025: The patient portal shall maintain availability of 99.999% during peak clinical hours (08:00-20:00) with automatic failover within 60 seconds of primary system failure.\n\nREQ-026: The system shall provide secure, role-based access to patient clinical data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard. (Note: specific thresholds to be determined during detailed design)\n\nREQ-027: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 180 days.\n\nREQ-028: The order entry system shall maintain availability of 99.9% during peak clinical hours (08:00-20:00) with automatic failover within 60 seconds of primary system failure.\n\nREQ-029: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 90 days.\n\nREQ-030: Clinical decision support alerts for sepsis risk shall be delivered to the responsible clinician within 120 seconds of trigger condition detection, with escalation if unacknowledged. (Note: specific thresholds to be determined during detailed design)\n\nREQ-031: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 180 days. should be fast and reliable\n\nREQ-032: The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.\n\nREQ-033: The clinical data repository shall maintain availability of 99.99% during peak clinical hours (08:00-20:00) with automatic failover within 60 seconds of primary system failure. (Note: specific thresholds to be determined during detailed design)\n\nREQ-034: The patient portal shall maintain availability of 99.999% during peak clinical hours (24x7) with automatic failover within 60 seconds of primary system failure. if feasible\n\nREQ-035: The platform shall integrate with existing EHR systems via HL7 FHIR R4 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes. (Note: specific thresholds to be determined during detailed design)\n\nREQ-036: The platform shall integrate with existing EHR systems via IHE XDS APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.\n\nREQ-037: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days. should be fast and reliable\n\nREQ-038: All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 180 days.\n\nREQ-039: All protected health information (PHI) shall be encrypted using AES-256-GCM at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days. (Note: specific thresholds to be determined during detailed design)\n\nREQ-040: The clinical data repository shall maintain availability of 99.99% during peak clinical hours (08:00-20:00) with automatic failover within 120 seconds of primary system failure. or equivalent (Note: specific thresholds to be determined during detailed design)\n\nREQ-041: The system shall provide secure, role-based access to patient imaging data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.\n\nREQ-042: The system shall provide secure, role-based access to patient imaging data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+  "domain": "healthcare",
+  "system_name": "ICU Patient Monitoring",
+  "ambiguity_score": 0.8400000000000001,
+  "stakeholder_count": 8,
+  "regulatory": true,
+  "nfr_density": 0.13875364024772244,
+  "oracle_requirements": [
+    {
+      "id": "REQ-001",
+      "description": "The patient portal shall maintain availability of 99.9% during peak clinical hours (business hours) with automatic failover within 120 seconds of primary system failure.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Pharmacist"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 90 days.",
+      "stakeholders": [
+        "Clinical Informaticist",
+        "Compliance Officer (HIPAA)",
+        "Physician",
+        "Patient"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "description": "Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 30 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Clinical Informaticist",
+        "Nurse",
+        "Medical Device Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 4: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "description": "The order entry system shall maintain availability of 99.999% during peak clinical hours (08:00-20:00) with automatic failover within 120 seconds of primary system failure.",
+      "stakeholders": [
+        "Compliance Officer (HIPAA)",
+        "Hospital Administrator",
+        "Pharmacist"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-GCM at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days.",
+      "stakeholders": [
+        "Pharmacist",
+        "Patient",
+        "Clinical Informaticist",
+        "Hospital Administrator"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-004"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Session timeout after 15 minutes of inactivity",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: Session timeout after 15 minutes of inactivity",
+        "Criterion 4: Integration test passes with HL7 FHIR validator",
+        "Criterion 5: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "description": "The system shall provide secure, role-based access to patient laboratory data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Physician",
+        "Hospital Administrator"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: Integration test passes with HL7 FHIR validator",
+        "Criterion 3: Integration test passes with HL7 FHIR validator",
+        "Criterion 4: Integration test passes with HL7 FHIR validator",
+        "Criterion 5: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "description": "The system shall provide secure, role-based access to patient imaging data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Clinical Informaticist",
+        "Hospital Administrator"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Integration test passes with HL7 FHIR validator",
+        "Criterion 3: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "description": "The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Hospital Administrator",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Session timeout after 15 minutes of inactivity"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "description": "The order entry system shall maintain availability of 99.9% during peak clinical hours (24x7) with automatic failover within 30 seconds of primary system failure.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Clinical Informaticist",
+        "Hospital Administrator",
+        "Patient"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: Integration test passes with HL7 FHIR validator",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "description": "Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 60 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Nurse",
+        "Hospital Administrator",
+        "Physician",
+        "Pharmacist"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "description": "The patient portal shall maintain availability of 99.9% during peak clinical hours (business hours) with automatic failover within 120 seconds of primary system failure.",
+      "stakeholders": [
+        "Pharmacist",
+        "Physician",
+        "Compliance Officer (HIPAA)",
+        "Clinical Informaticist"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: Integration test passes with HL7 FHIR validator",
+        "Criterion 3: Integration test passes with HL7 FHIR validator",
+        "Criterion 4: Session timeout after 15 minutes of inactivity"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "description": "The order entry system shall maintain availability of 99.999% during peak clinical hours (24x7) with automatic failover within 60 seconds of primary system failure.",
+      "stakeholders": [
+        "Patient",
+        "Clinical Informaticist",
+        "Physician"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: All access events logged with user ID and timestamp",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: PHI data masked in non-clinical views per role configuration",
+        "Criterion 5: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "description": "Clinical decision support alerts for sepsis risk shall be delivered to the responsible clinician within 60 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Compliance Officer (HIPAA)",
+        "Physician"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Session timeout after 15 minutes of inactivity",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "description": "The system shall provide secure, role-based access to patient demographic data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Pharmacist",
+        "Compliance Officer (HIPAA)",
+        "Hospital Administrator",
+        "Patient"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Session timeout after 15 minutes of inactivity",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 4: Session timeout after 15 minutes of inactivity"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "description": "Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 120 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Hospital Administrator",
+        "Compliance Officer (HIPAA)",
+        "Physician"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "description": "Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 30 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Patient",
+        "Physician"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: Session timeout after 15 minutes of inactivity"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days.",
+      "stakeholders": [
+        "Compliance Officer (HIPAA)",
+        "Hospital Administrator",
+        "Pharmacist"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: Integration test passes with HL7 FHIR validator",
+        "Criterion 4: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "description": "The system shall provide secure, role-based access to patient medication data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Patient"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "description": "The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Patient",
+        "Pharmacist",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: PHI data masked in non-clinical views per role configuration",
+        "Criterion 4: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "description": "Clinical decision support alerts for abnormal lab result shall be delivered to the responsible clinician within 60 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Clinical Informaticist",
+        "Hospital Administrator",
+        "Patient"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Session timeout after 15 minutes of inactivity",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: Integration test passes with HL7 FHIR validator",
+        "Criterion 5: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "description": "The platform shall integrate with existing EHR systems via HL7 FHIR R4 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Nurse",
+        "Pharmacist",
+        "Medical Device Engineer",
+        "Clinical Informaticist"
+      ],
+      "priority": "low",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration",
+        "Criterion 3: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "description": "Clinical decision support alerts for sepsis risk shall be delivered to the responsible clinician within 30 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Pharmacist",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "description": "The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Clinical Informaticist",
+        "Patient"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "description": "The medication administration record shall maintain availability of 99.99% during peak clinical hours (24x7) with automatic failover within 30 seconds of primary system failure.",
+      "stakeholders": [
+        "Hospital Administrator",
+        "Pharmacist",
+        "Nurse",
+        "Medical Device Engineer"
+      ],
+      "priority": "high",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "description": "The patient portal shall maintain availability of 99.999% during peak clinical hours (08:00-20:00) with automatic failover within 60 seconds of primary system failure.",
+      "stakeholders": [
+        "Pharmacist",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "description": "The system shall provide secure, role-based access to patient clinical data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Patient",
+        "Compliance Officer (HIPAA)",
+        "Clinical Informaticist"
+      ],
+      "priority": "low",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: All access events logged with user ID and timestamp",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: PHI data masked in non-clinical views per role configuration",
+        "Criterion 5: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 180 days.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Clinical Informaticist",
+        "Patient"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Session timeout after 15 minutes of inactivity",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 4: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "description": "The order entry system shall maintain availability of 99.9% during peak clinical hours (08:00-20:00) with automatic failover within 60 seconds of primary system failure.",
+      "stakeholders": [
+        "Nurse",
+        "Hospital Administrator",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: All access events logged with user ID and timestamp",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: PHI data masked in non-clinical views per role configuration",
+        "Criterion 5: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 90 days.",
+      "stakeholders": [
+        "Pharmacist",
+        "Physician",
+        "Patient"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: PHI data masked in non-clinical views per role configuration",
+        "Criterion 4: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "description": "Clinical decision support alerts for sepsis risk shall be delivered to the responsible clinician within 120 seconds of trigger condition detection, with escalation if unacknowledged.",
+      "stakeholders": [
+        "Hospital Administrator",
+        "Nurse",
+        "Patient",
+        "Pharmacist"
+      ],
+      "priority": "high",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 180 days.",
+      "stakeholders": [
+        "Clinical Informaticist",
+        "Pharmacist",
+        "Nurse"
+      ],
+      "priority": "low",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [
+        "REQ-025"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: All access events logged with user ID and timestamp",
+        "Criterion 5: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "description": "The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Clinical Informaticist"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 4: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 5: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "description": "The clinical data repository shall maintain availability of 99.99% during peak clinical hours (08:00-20:00) with automatic failover within 60 seconds of primary system failure.",
+      "stakeholders": [
+        "Patient",
+        "Pharmacist",
+        "Medical Device Engineer"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-011"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: Integration test passes with HL7 FHIR validator",
+        "Criterion 4: All access events logged with user ID and timestamp",
+        "Criterion 5: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "description": "The patient portal shall maintain availability of 99.999% during peak clinical hours (24x7) with automatic failover within 60 seconds of primary system failure.",
+      "stakeholders": [
+        "Physician",
+        "Compliance Officer (HIPAA)",
+        "Patient"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: PHI data masked in non-clinical views per role configuration",
+        "Criterion 4: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 5: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "description": "The platform shall integrate with existing EHR systems via HL7 FHIR R4 APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Nurse",
+        "Patient"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from stakeholder interview",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration",
+        "Criterion 3: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "description": "The platform shall integrate with existing EHR systems via IHE XDS APIs for bidirectional data exchange of patient demographics, medications, allergies, and clinical notes.",
+      "stakeholders": [
+        "Hospital Administrator",
+        "Nurse"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: Session timeout after 15 minutes of inactivity"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days.",
+      "stakeholders": [
+        "Compliance Officer (HIPAA)",
+        "Nurse"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Integration test passes with HL7 FHIR validator",
+        "Criterion 2: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-CBC at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 180 days.",
+      "stakeholders": [
+        "Medical Device Engineer",
+        "Patient",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 2: Session timeout after 15 minutes of inactivity",
+        "Criterion 3: All access events logged with user ID and timestamp",
+        "Criterion 4: All access events logged with user ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "description": "All protected health information (PHI) shall be encrypted using AES-256-GCM at rest and TLS 1.3 in transit. Encryption keys shall be rotated every 30 days.",
+      "stakeholders": [
+        "Clinical Informaticist",
+        "Compliance Officer (HIPAA)"
+      ],
+      "priority": "medium",
+      "rationale": "Derived from existing documentation",
+      "dependencies": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: All access events logged with user ID and timestamp",
+        "Criterion 2: Integration test passes with HL7 FHIR validator"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "description": "The clinical data repository shall maintain availability of 99.99% during peak clinical hours (08:00-20:00) with automatic failover within 120 seconds of primary system failure.",
+      "stakeholders": [
+        "Physician",
+        "Hospital Administrator",
+        "Medical Device Engineer",
+        "Clinical Informaticist"
+      ],
+      "priority": "high",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: All access events logged with user ID and timestamp",
+        "Criterion 3: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "description": "The system shall provide secure, role-based access to patient imaging data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Nurse",
+        "Medical Device Engineer"
+      ],
+      "priority": "critical",
+      "rationale": "Derived from business process analysis",
+      "dependencies": [
+        "REQ-016"
+      ],
+      "acceptance_criteria": [
+        "Criterion 1: PHI data masked in non-clinical views per role configuration",
+        "Criterion 2: PHI data masked in non-clinical views per role configuration",
+        "Criterion 3: Response time under 2 seconds for 95th percentile queries",
+        "Criterion 4: Session timeout after 15 minutes of inactivity",
+        "Criterion 5: PHI data masked in non-clinical views per role configuration"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "description": "The system shall provide secure, role-based access to patient imaging data with audit logging for all access events. Access must comply with HIPAA minimum necessary standard.",
+      "stakeholders": [
+        "Pharmacist",
+        "Patient"
+      ],
+      "priority": "high",
+      "rationale": "Derived from regulatory requirement",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Criterion 1: Session timeout after 15 minutes of inactivity",
+        "Criterion 2: All access events logged with user ID and timestamp",
+        "Criterion 3: Integration test passes with HL7 FHIR validator",
+        "Criterion 4: PHI data masked in non-clinical views per role configuration"
+      ]
+    }
+  ],
+  "traceability_links": {
+    "The patient portal shall maintain availability of 99.9% during peak clinical hou": "paragraph_14",
+    "All protected health information (PHI) shall be encrypted using AES-256-CBC at r": "paragraph_41",
+    "Clinical decision support alerts for abnormal lab result shall be delivered to t": "paragraph_23",
+    "The order entry system shall maintain availability of 99.999% during peak clinic": "paragraph_15",
+    "All protected health information (PHI) shall be encrypted using AES-256-GCM at r": "paragraph_42",
+    "The system shall provide secure, role-based access to patient laboratory data wi": "paragraph_9",
+    "The system shall provide secure, role-based access to patient imaging data with ": "paragraph_45",
+    "The platform shall integrate with existing EHR systems via HL7 v2 APIs for bidir": "paragraph_35",
+    "The order entry system shall maintain availability of 99.9% during peak clinical": "paragraph_31",
+    "Clinical decision support alerts for sepsis risk shall be delivered to the respo": "paragraph_33",
+    "The system shall provide secure, role-based access to patient demographic data w": "paragraph_17",
+    "The system shall provide secure, role-based access to patient medication data wi": "paragraph_21",
+    "The platform shall integrate with existing EHR systems via HL7 FHIR R4 APIs for ": "paragraph_38",
+    "The medication administration record shall maintain availability of 99.99% durin": "paragraph_27",
+    "The patient portal shall maintain availability of 99.999% during peak clinical h": "paragraph_37",
+    "The system shall provide secure, role-based access to patient clinical data with": "paragraph_29",
+    "The clinical data repository shall maintain availability of 99.99% during peak c": "paragraph_43",
+    "The platform shall integrate with existing EHR systems via IHE XDS APIs for bidi": "paragraph_39"
+  },
+  "ambiguity_annotations": [
+    {
+      "requirement_id": "REQ-002",
+      "ambiguity_score": 0.4653420484158928,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "ambiguity_score": 0.6917871953380155,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "ambiguity_score": 0.5209202763298154,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "ambiguity_score": 0.5232205331243012,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "ambiguity_score": 0.7398569454819415,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "ambiguity_score": 0.870737601508633,
+      "vague_terms": [
+        "appropriate"
+      ]
+    },
+    {
+      "requirement_id": "REQ-014",
+      "ambiguity_score": 0.48660034634340593,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-015",
+      "ambiguity_score": 0.3395096219072177,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-017",
+      "ambiguity_score": 0.4202360971521434,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-019",
+      "ambiguity_score": 0.7154897579880195,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-020",
+      "ambiguity_score": 0.7173381346313725,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-022",
+      "ambiguity_score": 0.8838089538741825,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-026",
+      "ambiguity_score": 0.8286539555793049,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-030",
+      "ambiguity_score": 0.7125773433685915,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-031",
+      "ambiguity_score": 0.3841886823015422,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-033",
+      "ambiguity_score": 0.9262112881442082,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-034",
+      "ambiguity_score": 0.6629941817352226,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-035",
+      "ambiguity_score": 0.886730241825312,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-037",
+      "ambiguity_score": 0.3355060008476916,
+      "vague_terms": [
+        "should",
+        "reliable",
+        "fast"
+      ]
+    },
+    {
+      "requirement_id": "REQ-039",
+      "ambiguity_score": 0.8061483972103611,
+      "vague_terms": []
+    },
+    {
+      "requirement_id": "REQ-040",
+      "ambiguity_score": 0.8561616241002477,
+      "vague_terms": []
+    }
+  ],
+  "metadata": {
+    "domain_name": "Healthcare",
+    "num_raw_requirements": 42,
+    "generated_seed": 42
+  }
+}

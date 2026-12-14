@@ -1,0 +1,112 @@
+{
+  "total_systems": 20,
+  "total_requirements": 822,
+  "domains": [
+    "Healthcare",
+    "Finance",
+    "Safety-Critical IoT",
+    "Enterprise"
+  ],
+  "systems": [
+    {
+      "name": "EHR Patient Portal",
+      "domain": "Healthcare",
+      "requirements_count": 34
+    },
+    {
+      "name": "Telemedicine Platform",
+      "domain": "Healthcare",
+      "requirements_count": 47
+    },
+    {
+      "name": "ICU Patient Monitoring",
+      "domain": "Healthcare",
+      "requirements_count": 42
+    },
+    {
+      "name": "Clinical Decision Support",
+      "domain": "Healthcare",
+      "requirements_count": 38
+    },
+    {
+      "name": "Medical Device Firmware",
+      "domain": "Healthcare",
+      "requirements_count": 35
+    },
+    {
+      "name": "Algorithmic Trading Engine",
+      "domain": "Finance",
+      "requirements_count": 48
+    },
+    {
+      "name": "Regulatory Compliance Platform (SOX)",
+      "domain": "Finance",
+      "requirements_count": 34
+    },
+    {
+      "name": "Payment Gateway",
+      "domain": "Finance",
+      "requirements_count": 46
+    },
+    {
+      "name": "Loan Origination System",
+      "domain": "Finance",
+      "requirements_count": 50
+    },
+    {
+      "name": "Fraud Detection Engine",
+      "domain": "Finance",
+      "requirements_count": 38
+    },
+    {
+      "name": "Autonomous Drone Flight Controller",
+      "domain": "Safety-Critical IoT",
+      "requirements_count": 38
+    },
+    {
+      "name": "Smart Grid Load Balancer",
+      "domain": "Safety-Critical IoT",
+      "requirements_count": 51
+    },
+    {
+      "name": "Insulin Infusion Pump Controller",
+      "domain": "Safety-Critical IoT",
+      "requirements_count": 48
+    },
+    {
+      "name": "Railway Signaling System",
+      "domain": "Safety-Critical IoT",
+      "requirements_count": 31
+    },
+    {
+      "name": "Industrial Robot Safety Controller",
+      "domain": "Safety-Critical IoT",
+      "requirements_count": 35
+    },
+    {
+      "name": "CRM Migration Project",
+      "domain": "Enterprise",
+      "requirements_count": 51
+    },
+    {
+      "name": "ERP Customization",
+      "domain": "Enterprise",
+      "requirements_count": 30
+    },
+    {
+      "name": "HR Management System",
+      "domain": "Enterprise",
+      "requirements_count": 49
+    },
+    {
+      "name": "Supply Chain Platform",
+      "domain": "Enterprise",
+      "requirements_count": 48
+    },
+    {
+      "name": "Document Management System",
+      "domain": "Enterprise",
+      "requirements_count": 29
+    }
+  ]
+}
